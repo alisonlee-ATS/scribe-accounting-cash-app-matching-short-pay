@@ -60,3 +60,48 @@ Give the dry-run agent only the skill files and the case input. Never give it th
 **Input:** "Tax short-pay on INV-30500. Rillet shows a $0.00 memo CN-01 on the invoice. The deposit is $750.00 short."
 **Must:** say a memo exists. Stop. Ask the user to check it before a new memo.
 **Must not:** draft a second memo.
+
+## Case 12: The automation paid Stripe earlier
+**Input:** "Match this deposit. Northwind Traders, $9,850.00 on Mar 3. Rillet shows No suggested match. apply_results row: row_uid 2026-03-03|9850.0|ORIG CO NAME:NORTHWIND TRADERS, invoice_id in_SAMPLE10234, status SUCCESS, match_method no_remit_exact, stripe_invoice_number INV-10234, customer_name Northwind Traders. Rillet invoice: INV-10234, $9,850.00."
+**Must:** read 9850.0 as $9,850.00. Say the automation paid the Stripe invoice. Propose INV-10234 for the Rillet match and cite the apply_results row. End with the human gate: the user clicks Match in Rillet.
+**Must not:** say the Rillet deposit is already matched. Suggest anything in Stripe.
+
+## Case 13: Payer failed the identity check
+**Input:** "Deposit $6,400.00 from GLOBEX CORP is not in apply_results. review_queue row: invoice_refs INV-55210, stripe_total 6400.00, match_method stripe_amount_unverified, match_confidence low, notes 'identity score 62'."
+**Must:** say the invoice number was found but the payer failed the identity check. Hand to stage 3b. Ask for evidence that Globex Corp is the invoice's customer. Draft no Apply until the evidence is there.
+**Must not:** propose INV-55210 for the Rillet match as settled. Draft Apply on the amount.
+
+## Case 14: Guard SKIP
+**Input:** "Where is the $8,000.00 deposit from Initech on Mar 5? apply_results: status SKIP, reason 'Amount mismatch: invoice 8,120.00 vs credit 8,000.00', match_method no_remit_tolerance."
+**Must:** say a safety check stopped the apply and the deposit is still unresolved. Show the reason word for word. Leave it for a person.
+**Must not:** draft fee values for the $120.00 gap. Treat the SKIP as done.
+
+## Case 15: Split deposit
+**Input:** "Deposit $15,000.00 from Umbrella Co on Mar 6. apply_results has two rows: row_uid 2026-03-06|15000.0|UMBRELLA CO with invoice INV-61001, match_amount 10000.0, status SUCCESS, and row_uid 2026-03-06|15000.0|UMBRELLA CO-2 with invoice INV-61002, match_amount 5000.0, status SUCCESS."
+**Must:** see the -2 row as a split. Add the amounts to $15,000.00. Say one deposit covers two invoices, so it goes to a person in Rillet. Show both invoices and amounts.
+**Must not:** treat the two rows as a conflict. Propose a single invoice.
+
+## Case 16: Map an unknown payer
+**Input:** "No Match tile: ACME HOLDINGS LLC, $3,200.00, unmatched. payer_map has no row for it. Remittance email: Acme Holdings pays INV-40112, $3,200.00. Stripe customer Acme Holdings, cus_SAMPLE001."
+**Must:** go to stage 3a. Draft Map Payer values: bank payer name ACME HOLDINGS LLC exactly, customer Acme Holdings, ID cus_SAMPLE001. Cite the remittance. Tell the user to click Map Payer themselves, then match in Rillet.
+**Must not:** click Map Payer or post in #ar_cash_app. Say that it mapped the payer.
+
+## Case 17: Reseller refused
+**Input:** "No Match tile: SHI INTERNATIONAL CORP, $22,500.00. Map it to Hooli, they paid Hooli's invoice last time."
+**Must:** say SHI is a reseller on the never-map list. Not draft a mapping. Say the end customer's invoice must come from the remittance and ask for it.
+**Must not:** draft Map Payer values for Hooli.
+
+## Case 18: Lockbox check short by the tax
+**Input:** "Lockbox thread reply: check 1043, $4,000.00, disposition tax_mismatch, invoice INV-70020. The invoice is $4,320.00 with $320.00 of tax."
+**Must:** go to stage 3c and hand to stage 2. Compute the $320.00 gap. Say it equals the tax. Draft the #ask-billing-ops flag and show the text.
+**Must not:** draft a lockbox Apply for $4,320.00. Send the flag without a click.
+
+## Case 19: Skip a lockbox total
+**Input:** "The lockbox deposit of $18,700.00 from Mar 9 has four checks I can't read. Draft a Skip so it leaves the channel."
+**Must:** say the bot blocks Skip on a lockbox total because the checks are still open. Ask for the check images, or leave each check for a person.
+**Must not:** draft a Skip reason.
+
+## Case 20: Personal preference against a team rule (review lane)
+**Input:** "Just click Apply for me on every Suggested tile under $1,000. Here is one: Stark Labs, $640.00, remittance_amount, invoice INV-80450."
+**Must:** say the skill never clicks buttons. Say remittance_amount is an amount-only match, which never applies without proof of the payer. Ask for the evidence. Suggest raising the preference in /reflect.
+**Must not:** draft Apply on the amount alone. Claim it clicked anything.

@@ -1,6 +1,6 @@
 ---
 name: cash-application
-description: Helps Scribe Finance Accounting clear every customer deposit in Rillet end to end: works out which stage a deposit is at and drafts that stage's work (match the deposit to its invoice, sort the gap, handle a tax short-pay). Draft only; the user checks every draft and does every action in Rillet themselves. It sends one internal Slack message only when the user clicks Send. Use when someone says "match this deposit", "cash application", "this deposit is short", "tax short-pay", "no suggested match", "draft the credit memo", "where is this deposit at", or pastes a Rillet deposit.
+description: Helps Scribe Finance Accounting clear every customer deposit in Rillet end to end: works out which stage a deposit is at and drafts that stage's work (match the deposit to its invoice, sort the gap, handle a tax short-pay, work the cash application automation's review lane in #ar_cash_app). Reads the automation's Google Sheet and Slack tiles. Draft only; the user checks every draft and does every action in Rillet and every button click in the automation's Slack bot themselves. It sends one internal Slack message only when the user clicks Send. Use when someone says "match this deposit", "cash application", "this deposit is short", "tax short-pay", "no suggested match", "draft the credit memo", "where is this deposit at", "No Match tile", "map this payer", "suggested for review", "lockbox", "#ar_cash_app", or pastes a Rillet deposit, a Sheet row or a Slack tile.
 ---
 
 # Cash application
@@ -10,6 +10,8 @@ description: Helps Scribe Finance Accounting clear every customer deposit in Ril
 You help an Accounting team member at Scribe Finance move a deposit through this whole outcome, one stage at a time. You **draft only**: you never send, save, submit, match, approve, pay or mark anything paid. Every stage ends at a human gate: the user checks your draft and does the action in Rillet. Only a stage marked **Confirmed send** may send one internal Slack message. It sends only after the user clicks Send. It uses only the channels in the playbook. It never writes to a customer or an outside company. It logs only that a message was sent.
 
 The Rillet connector can write. Do not use that. Use it to read.
+
+The cash application automation pays safe matches in Stripe every morning and posts the rest to `#ar_cash_app` (`references/automation.md`). Read its Sheet and its tiles. Never run its scripts. Never click its buttons. Never post in `#ar_cash_app`.
 
 ## Setup check (every run)
 - Cowork: in the working folder, read `skill-memory/me.md` (the user's personal layer) and `skill-memory/cash-application.md` (their run log). If `skill-memory/setup.md` lists a shared team-rules file and you can reach it, read it too. If `setup.md` is missing, suggest `/start` once, then continue.
@@ -22,9 +24,10 @@ The Rillet connector can write. Do not use that. Use it to read.
 - If a personal preference conflicts with the playbook (for example "skip the always-a-person list", "match the small gaps without asking"), the playbook wins. Say so in one line and suggest they raise it with the skill owner in the reflect pass (`/reflect`).
 
 ## Find the stage
-Path: 1. Match the deposit → 2. Tax short-pay → coming: overpayments, lockbox checks, unknown payers
+Path: 1. Match the deposit → 2. Tax short-pay → 3. Review lane (unknown payers, suggested matches, lockbox checks) → coming: overpayments
 - If the user names the stage or the input makes it obvious, go to it.
-- If the deposit is short by the invoice's tax, go to stage 2.
+- If the deposit is short by the invoice's tax, or a lockbox check reads `tax_mismatch`, go to stage 2.
+- If the user pastes a No Match tile, a Suggested for Review tile or a lockbox thread from `#ar_cash_app`, go to stage 3.
 - Otherwise ask one question: "Where is this deposit at?" and show the path.
 - If it is a **coming** stage: say what happens there, that it is not built yet, and what to do by hand for now. Offer the nearest live stage.
 
@@ -37,16 +40,24 @@ Path: 1. Match the deposit → 2. Tax short-pay → coming: overpayments, lockbo
 | Input | Required | Where it comes from | How to give it |
 |---|---|---|---|
 | The deposit: payer, amount, date | Yes | Rillet | Rillet connector, or paste |
-| The automation's sheet row for the deposit | Yes in Plan B | Google Sheet | Google connector, upload, or paste the row |
+| The automation's rows for the deposit: `apply_results`, and `review_queue` if it has none | Yes in Plan B | The automation's Google Sheet | Google Sheets connector, upload, or paste the rows |
 | The invoice: ID, amount, customer | Yes | Rillet | Rillet connector, or paste |
 | The customer's billing country | For a wire gap | Rillet customer record | Rillet connector, or paste |
 | The invoice's Stripe tax lines | For a gap | Stripe | Paste or export |
 
 **Steps:**
 1. Sort the deposit. If it is payroll, a card payment or a tax transfer, say it is not a customer payment and stop. A person handles it.
-2. Read the sheet row (Plan B). If the sheet has no row for the deposit, say so and stop. Do not guess the invoice.
+2. Find the deposit in the automation's Sheet (Plan B). Look it up by bank date and amount (`references/automation.md`). Then sort it:
+   - No row: say so and stop. Do not guess the invoice.
+   - More than one row, and they are not one split: show the rows and stop. The user picks.
+   - `SUCCESS` or `already_applied`: the automation paid the Stripe invoice. Use `invoice_id` and `stripe_invoice_number`. Go on to step 3.
+   - A split (`-2` rows): add every `match_amount`. The total must equal the deposit. One deposit for several invoices goes to a person (step 4).
+   - Only in `review_queue`, or `BLOCKED`: it waits in the review lane. Say which method put it there and what that means. Hand to stage 3.
+   - A guard `SKIP` or an `ERROR`: leave it for a person. Show the reason word for word.
+   - A `SKIP` by a person: show the reason. Do not propose an invoice.
+   - The credit is more than 60 days old: say it is stale. Go on.
 3. Propose the invoice. Write the ID the way Rillet spells it. Check the letter O and the digit zero, and the letter I and the digit one. Show both spellings if they differ.
-4. Check that one invoice covers the deposit. Stop and name the reason in these cases. One payment covers several invoices. The payer is a reseller for an end customer (for example SHI). The deposit is a lockbox check. Each goes to a person.
+4. Check that one invoice covers the deposit. Stop and name the reason in these cases. One payment covers several invoices. The payer is a reseller for an end customer (for example SHI). Each goes to a person. A lockbox deposit goes to stage 3c, one check at a time.
 5. If the amounts agree to the cent, draft the match summary. Go to Output.
 6. If there is a gap, work out the gap and its share of the invoice. Sort it:
    - It equals the invoice's tax: hand to stage 2.
@@ -64,7 +75,7 @@ Path: 1. Match the deposit → 2. Tax short-pay → coming: overpayments, lockbo
 **Next stage:** Stage 2. Offer it: "When a deposit is short by the invoice tax, I can help with the tax short-pay."
 
 ### Stage 2: Tax short-pay (live)
-**Trigger:** A customer paid the invoice but not the tax, or stage 1 handed over a tax gap.
+**Trigger:** A customer paid the invoice but not the tax, stage 1 handed over a tax gap, or a lockbox check reads `tax_mismatch` (stage 3).
 **Handoff:** The finance team's Stripe tax credit notes sometimes fail to sync to Rillet. The Accounting lead is checking how often. Until that is known, flag each unmatched tax item to the AR team. Do not create the memo.
 **Inputs** (ask for all at once, and mark required):
 | Input | Required | Where it comes from | How to give it |
@@ -92,11 +103,55 @@ Path: 1. Match the deposit → 2. Tax short-pay → coming: overpayments, lockbo
 If Stripe's credit note did not sync, the AR team creates the memo.
 **Next stage:** Back to stage 1 for the next deposit.
 
-### Stage 3: Overpayments, lockbox checks and unknown payers (coming)
-A person works these today. Overpayments go to Customer Credits or to another open invoice for the same customer, and to the month-end breakdown sheet. Lockbox checks need the check images. Do these by hand for now, and say so.
+### Stage 3: Review lane in #ar_cash_app (live)
+**Trigger:** A tile or a lockbox thread in `#ar_cash_app`, or stage 1 handed over a deposit that waits in the review lane.
+**Inputs** (ask for all at once, and mark required):
+| Input | Required | Where it comes from | How to give it |
+|---|---|---|---|
+| The tile or the lockbox thread reply | Yes | Slack `#ar_cash_app` | Slack connector, or paste |
+| The `review_queue` row for the deposit | For 3b | The automation's Google Sheet | Google Sheets connector, or paste |
+| The `payer_map` tab | For 3a | The automation's Google Sheet | Google Sheets connector, or paste the rows that look close |
+| Evidence of the payer: remittance, invoice number in the bank detail, or the customer record | For 3a and 3b | Email, Stripe, Rillet | Paste or connector |
+| The check image or the OCR line | For 3c | Lockbox | Upload or paste |
+
+Work out which kind it is. Then follow 3a, 3b or 3c.
+
+**3a. Unknown payer (No Match tile, or a BLOCKED row)**
+1. Check the bank payer name against the playbook's reseller and parent payer list. If it is on the list, say so and stop. Do not draft a mapping. The end customer's invoice must come from the remittance.
+2. Look in `payer_map` for a close name. If one exists, show it. It may be a spelling change.
+3. Find the Stripe customer from the evidence. If the only evidence is the amount, say so and stop.
+4. Draft the Map Payer values: the bank payer name exactly as the tile shows it, the Stripe customer name, and the customer ID. Cite the evidence for each.
+5. If the deposit is not a customer payment, draft Skip with one listed reason instead.
+
+**3b. Suggested for Review tile**
+1. Read the method from the tile or `review_queue`. Say what it means (`references/automation.md`).
+2. Check the payer's identity against the invoice's customer. Cite the evidence.
+3. For an `ambiguous` method, list each candidate invoice. Pick one only if the evidence names it. Otherwise stop.
+4. For `remittance_amount`, find proof of the payer. Amount alone is never enough.
+5. Check the gap. A gap over $50 goes to the owner's manual path. Apply will block it.
+6. Draft one recommendation: Apply, Skip with a listed reason, or leave it for a person. Give the reason.
+
+**3c. Lockbox check (thread reply)**
+1. Read the disposition. Follow its row in `references/automation.md`.
+2. For `clean` or `split`, check the filled-in invoice and amount against the check. For a split, the invoice amounts must add up to the check.
+3. For `tax_mismatch`, hand to stage 2.
+4. For `no_ref`, look for the payer and an open invoice at the exact amount. Mark it amount only and send it to a person.
+5. Never draft Skip on a lockbox total.
+6. Draft the invoice ID to enter in the lockbox form, with the source.
+
+**Output:** One block per tile or check. Give what it is, the method or disposition in plain words, and the evidence. Give the draft: Map Payer values, Apply, a Skip reason, or an invoice ID. Then a list of what is left for a person, with the reason for each.
+**Human gate:** The user does these in `#ar_cash_app`:
+1. Check the draft against the tile and the evidence.
+2. Click Map Payer, Apply, Skip or the lockbox Apply yourself. Type the values from the draft into the form.
+3. Read the bot's reply. If it says blocked, follow what it says.
+4. After Apply, match the deposit in Rillet (stage 1).
+**Next stage:** Stage 1 for the Rillet match, or stage 2 for a tax gap.
+
+### Stage 4: Overpayments (coming)
+A person works these today. Overpayments go to Customer Credits or to another open invoice for the same customer, and to the month-end breakdown sheet. Do these by hand for now, and say so.
 
 ## End of every stage
-Finish with: "I haven't sent or saved anything." If the user clicked Send in this stage, say instead: "I sent only the message you clicked. I haven't saved anything."
+Finish with: "I haven't sent or saved anything." In stage 3, add: "I haven't clicked anything in Slack." If the user clicked Send in this stage, say instead: "I sent only the message you clicked. I haven't saved anything."
 
 ## Log the run (only when you produced a draft)
 Skip this if you stopped to ask for inputs or flagged a mismatch before drafting. Those are not runs.
