@@ -30,10 +30,11 @@ Show the table of connectors these skills can use. Ask which ones they see as co
 | connector | What it helps with | Without it |
 |---|---|---|
 | Rillet | Reads the deposit, the invoice and the customer. It can also write. These skills read only. | Paste the deposit and the invoice |
-| Google Sheets / Drive | Reads the automation's sheet row for a deposit | Upload the sheet or paste the row |
-| Slack | Sends one internal message on your click, and reads replies. Only to the channel in the playbook | Copy the draft and post it yourself |
+| Google Sheets / Drive | Reads the cash application automation's Sheet (`apply_results`, `review_queue`, `Run Report`, `payer_map`) | Upload the sheet or paste the rows |
+| Slack | Reads the tiles in #ar_cash_app. Sends one internal message on your click to the channel in the playbook, and reads replies. Never posts in #ar_cash_app | Paste the tile. Copy the draft and post it yourself |
 | Stripe | Reads the invoice total and tax lines | Paste or export the invoice |
 
+Ask for the link to the cash application automation's Google Sheet. If they do not have it, the automation's owner (Joe Sum, Controller) shares it. They need view access only. Record the link in the setup record. Never guess it.
 Record what works in the setup record.
 
 ## Step 5: Team rules and who owns them
@@ -54,12 +55,14 @@ Each skill covers one of your team's outcomes from start to finish, one stage at
 
 | Skill (outcome) | Stages you can use now | Say this to use it |
 |---|---|---|
-| Cash application (`cash-application`) | Stage 1: match the deposit (including known fee gaps). Stage 2: tax short-pay. | "Match this deposit", "this deposit is short by the tax" |
+| Cash application (`cash-application`) | Stage 1: match the deposit (including known fee gaps). Stage 2: tax short-pay. Stage 3: the #ar_cash_app review lane (unknown payers, suggested matches, lockbox checks). | "Match this deposit", "this deposit is short by the tax", "help with this No Match tile" |
 
-Explain: "You can start at any stage. Tell me where the deal is at, or paste what you have, and I will pick the stage. When a stage is done, I offer the next one."
+Who uses which stage: the person who works #ar_cash_app each morning starts at stage 3. The Accounting team in Rillet starts at stage 1. The Controller uses any stage for exceptions and month-end.
+
+Explain: "You can start at any stage. Tell me where the deposit is at, or paste what you have, and I will pick the stage. When a stage is done, I offer the next one."
 
 Tips for first-timers:
-- You can just talk normally: "draft a missing-document request for this deal" works.
+- You can just talk normally: "where is the Initech deposit from Tuesday?" works.
 - Paste or upload what the skill asks for. If something is missing, it asks rather than guesses.
 - Every draft ends with a checklist of what **you** do next in your own systems.
 - After each draft, the skill asks one quick question ("did you change anything?"). Answering takes 10 seconds and is how it learns.
@@ -76,11 +79,12 @@ Tell them: `/start` shows this again, `/me` changes their personal style, and `/
 - Set up on: <date>
 - Surface: Claude Cowork or Claude.ai
 - Working connectors: <list>
+- Automation Sheet link: <link, or "paste rows">
 - Not working (using paste or upload): <list>
 - Skill owners: <skill: name>
 - Shared team rules: <location, or "in the skills">
 - Last reflection: <date or "not yet">
-- Version: 0.1.0
+- Version: 0.2.0
 ```
 Cowork: save it as `skill-memory/setup.md`.
 

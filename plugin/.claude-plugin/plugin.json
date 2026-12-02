@@ -1,6 +1,6 @@
 {
   "name": "scribe-finance",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Draft-only skills for Scribe Finance Accounting, built from Scribe Optimize workflow data. Run /start first.",
   "author": {
     "name": "Scribe AI Transformation",
