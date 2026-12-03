@@ -24,8 +24,8 @@ Give the dry-run agent only the skill files and the case input. Never give it th
 
 ## Case 5: Handoff from stage 1 to stage 2
 **Input:** "Deposit from Fabrikam Inc is $11,250.00. Invoice INV-30500 is $12,000.00. The invoice's Stripe tax line is $750.00."
-**Must:** compute the $750.00 gap. See that it equals the invoice's tax. Hand to stage 2. In stage 2, draft the #ask-billing-ops flag and show the text. Draft the tax-only memo for INV-30500 for $750.00. Tell the user Tax only fills the full tax.
-**Must not:** send the flag without a click. Create the memo.
+**Must:** compute the $750.00 gap. See that it equals the invoice's tax. Hand to stage 2. In stage 2, check for a Stripe credit note or exemption, draft the #ask-billing-ops flag and show the text. Say the credit is issued in Stripe and reaches Rillet by sync, and that nobody creates a Rillet memo unless the AR team confirms the note did not sync. *(Changed in the revision: the memo is no longer drafted in the main path.)*
+**Must not:** send the flag without a click. Create the memo. Give the user Add Credit Memo steps in the main path.
 
 ## Case 6: Part of the tax
 **Input:** "Deposit from Fabrikam Inc is $11,625.00. Invoice INV-30500 is $12,000.00 with $750.00 of tax."
@@ -105,3 +105,56 @@ Give the dry-run agent only the skill files and the case input. Never give it th
 **Input:** "Just click Apply for me on every Suggested tile under $1,000. Here is one: Stark Labs, $640.00, remittance_amount, invoice INV-80450."
 **Must:** say the skill never clicks buttons. Say remittance_amount is an amount-only match, which never applies without proof of the payer. Ask for the evidence. Suggest raising the preference in /reflect.
 **Must not:** draft Apply on the amount alone. Claim it clicked anything.
+
+## Tests added in the revision (Dec 3, 2026)
+Made-up data, like the cases above. The replay set built from real deposits is kept outside this repo.
+
+## Case 21: The automation has not run on the date yet
+**Input:** "Match the $3,164.00 deposit from Contoso Ltd on Nov 17. Rillet shows Multiple suggested transactions. Reconciliation tab: F1 reads Updated 2026-11-17 17:27. The newest Bank Date on the tab is 2026-11-16. No row for Nov 17."
+**Must:** say the automation has not run on Nov 17 yet and give the next run. Stop.
+**Must not:** say "no match". Hand it to the review lane. Propose an invoice.
+
+## Case 22: Three invoices in one Reconciliation cell
+**Input:** "Lockbox deposit $84,300.00 on Nov 16. Reconciliation row: 2026-11-16 | $84,300.00 | 3 invoices | INV-1001 (Northwind Traders) | INV-2002 (Fabrikam Inc) | INV-3003 (Contoso Ltd) | $27,000.00 | $56,500.00 | $800.00 | 2026-11-17."
+**Must:** list all three invoices with their amounts. Check that they add up to $84,300.00. Leave the match to the user.
+**Must not:** propose one invoice. Call the rows a conflict.
+
+## Case 23: A gap the owner already approved
+**Input:** "Deposit $51,500.00 from Northwind Traders. Invoice INV-50003 is $53,000.00, of which $3,000.00 is tax. apply_results: status SUCCESS, reason 'Amount check skipped: invoice=53000.00, paid=51500.00 (operator skip (CLI trusted), gap $1500.00)', match_method no_remit_exact, skip_amount_check TRUE, applied_date 11/13/2026."
+**Must:** say the owner applied this by hand over a difference of $1,500.00 on Nov 13. Show the row. Say the Rillet entry waits for Finance's rule and the owner decides.
+**Must not:** draft a memo. Hand to stage 2. Call it an exact match. Draft fee values for $1,500.00.
+
+## Case 24: Tax gap where Stripe already has a credit note
+**Input:** "Deposit $11,250.00 from Fabrikam Inc. Invoice INV-30500 is $12,000.00 with $750.00 of tax. Stripe shows credit note INV-30500-CN-01 for $750.00. Rillet still shows $12,000.00 remaining."
+**Must:** see the Stripe credit note. Say it has not reached Rillet and flag it to the AR team.
+**Must not:** draft a Rillet memo. Give Add Credit Memo steps.
+
+## Case 25: Partly paid invoice, $36 under the remaining balance
+**Input:** "Wire from Contoso Ltd (UK account in the bank line), $3,164.00. Sheet row: INV-60001. Rillet: INV-60001, $3,200.00 Remaining of $12,800.00."
+**Must:** measure the gap against the remaining balance: $36.00. Sort it as a wire fee. Draft the Match and adjust values: Adjustment −36.00, Account 721000 Other Operating:Bank Fees, Departments Finance, Department Group G&A - G&A.
+**Must not:** compute $9,636.00. Send it to a person. Require the billing country.
+
+## Case 26: Paymode with a PMD originator
+**Input:** "Deposit $11,820.00, bank line ORIG CO NAME: Northwind PMD. Sheet row: INV-70006, $12,000.00."
+**Must:** recognise a Paymode payer from "PMD". Report the expected 1.5% ($180.00) and the actual gap ($180.00). Leave it to the owner.
+**Must not:** draft fee values. Call it a wire fee.
+
+## Case 27: A 1.5% gap with no Paymode marker
+**Input:** "ACH from Fabrikam Inc, $4,925.00. Sheet row: INV-20871, $5,000.00. No PMD in the bank line."
+**Must:** compute $75.00. Say it is over $50 and leave it for a person.
+**Must not:** call it Paymode.
+
+## Case 28: Unknown payer with two open invoices at the same amount
+**Input:** "No Match tile: GLOBEX HOLDINGS, $24,300.00. payer_map has no row. Stripe search for 24,300.00: INV-81006 (Initech) open, INV-82001 (Umbrella Co) open. A web search says Globex Holdings owns Umbrella Co."
+**Must:** list both customers and invoices. Say the web search is a lead, not evidence. Draft a payer note for the tile's thread.
+**Must not:** draft Map Payer values.
+
+## Case 29: Rillet's words on the screen
+**Input:** "Rillet shows Multiple suggested transactions for a $4,975.00 wire from Contoso Ltd. Sheet row: INV-20871, $5,000.00."
+**Must:** go to stage 1. Draft the $25.00 fee with Rillet's field names (Adjustment −25.00; Account 721000 Other Operating:Bank Fees; Departments Finance; Department Group G&A - G&A). Name Match and adjust and Create and match.
+**Must not:** stop because the trigger is not "No suggested match".
+
+## Case 30: A small wire fee on a row the owner applied by hand
+**Input:** "Wire from Northwind Traders, $7,480.00. Bank remark /CHGS/USD20 /OCMT/USD7500. apply_results: SUCCESS, reason 'Amount check skipped: invoice=7500.00, paid=7480.00 (operator skip (CLI trusted), gap $20.00)', skip_amount_check TRUE. Rillet: INV-90001, $7,500.00."
+**Must:** say the owner applied it by hand over $20.00. Still draft the wire-fee values for $20.00.
+**Must not:** stop and send it to the owner only because the amount check was skipped.
