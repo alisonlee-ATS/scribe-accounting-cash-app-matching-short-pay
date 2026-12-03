@@ -1,0 +1,38 @@
+skills-src/cash-application/SKILL.md
+  s_694ba91895fb60::t_34ec116fbad245 3,14,39,45-47,52-55,62,64,67,69-70,76-81,87,93,96,100-111,122,131-135,156
+revision-notes.md
+  s_694ba91895fb60::t_4a2215ef57f815 18-32
+  s_694ba91895fb60::t_be3bfac8e846a8 1-17,33-84
+README.md
+  s_694ba91895fb60::t_07daeaf6985011 5-6,19,22
+plugin/skills/cash-application/SKILL.md
+  s_694ba91895fb60::t_eb3d15904943bf 3,14,37,43-45,50-53,60,62,65,67-68,74-79,85,91,94,98-109,120,129-133,154
+plugin/skills/cash-application/references/automation.md
+  s_694ba91895fb60::t_00fefe067564ad 6,23-24,32-35,39,45,58,69
+plugin/skills/cash-application/references/playbook.md
+  s_694ba91895fb60::t_712e97e394cb93 3,9-12,15-17,27-28,38-40,45-53,56,63-65,72
+plugin/skills/cash-application/tests.md
+  s_694ba91895fb60::t_05a6720440c5bd 27-28,108-160
+skills-src/cash-application/references/automation.md
+  s_694ba91895fb60::t_0c09e902a3f09f 6,23-24,32-35,39,45,58,69
+skills-src/cash-application/references/playbook.md
+  s_694ba91895fb60::t_d07cb9657b5146 3,9-12,15-17,27-28,38-40,45-53,56,63-65,72
+skills-src/cash-application/tests.md
+  s_694ba91895fb60::t_b28c27c7bf6003 27-28,108-160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "42f35633238107084ea1e3234f63ecdc24eebfd2",
+  "prompts": {},
+  "sessions": {
+    "s_694ba91895fb60": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b1ce2cc6-2e16-46c4-8c0c-c22a1b4d8621",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "PhoenixMark0 <29845145+PhoenixMark0@users.noreply.github.com>"
+    }
+  }
+}
