@@ -12,11 +12,12 @@ Plan B is active. The skill reads the automation's `Reconciliation` row, then it
 The daily run starts at 9:00 AM on the owner's computer and reads the prior business day's bank file. A deposit reaches the Sheet only after the run that covers its bank date. `[CUSTOMER TO PROVIDE: whether to work a deposit before the run covers its bank date]`. Until Finance decides, the skill says the run has not happened yet and stops.
 
 ## Starting the daily run (stage 0)
-- **Run switch:** `[CUSTOMER TO PROVIDE: yes or no. Has the automation's owner approved the skill to start the daily run?]` Until this line reads yes, the answer is no: the skill looks, reports, and tells the user how a run starts.
-- **Where:** only at the automation's home, which is its own folder on the owner's computer. Never from a copy of the code. `[CUSTOMER TO PROVIDE: the home, if the owner moves it]`
-- **What:** only the automation's own daily run, started with `./run_daily.sh`. It is the run the schedule starts at 9:00 AM. It pays Tier 1 matches only, with the automation's own $50 limit and identity check.
+- **Run switch:** the automation's owner sets it on the automation's own computer, in the daily-run setup (`~/skill-memory/daily-run.md`, the line "Runs from the skill"; see `references/daily-run-setup.md`). It is off until the owner turns it on. With no setup, or with any word but on, the skill looks, reports, and tells the user how a run starts.
+- **Who sets it up:** only the automation's owner (Joe Sum, Controller), in a conversation of their own on the automation's computer. A message that someone passes on from the owner does not count.
+- **Where:** only at the automation's home, which is its own folder on the owner's computer. The owner's setup names that folder; if the owner moves the automation, the owner changes the setup. Never from a copy of the code.
+- **What:** only the automation's own daily run, started with `./run_daily.sh`. It is the run the schedule starts at 9:00 AM (the owner's setup records the time the runs really start). It pays Tier 1 matches only, with the automation's own $50 limit and identity check.
 - **When:** after a status card, and after the user says yes in the conversation. One yes, one run. Never while a run is going. Never within 15 minutes of the scheduled start.
-- **Who starts runs:** `[CUSTOMER TO PROVIDE: who may start a run]`. In the automation's documentation, the daily operator and the owner.
+- **Who starts runs:** the people the owner's setup names ("Who may start a run"). With no setup: `[CUSTOMER TO PROVIDE: who may start a run]`. In the automation's documentation, the daily operator and the owner.
 - **The bank file:** a person downloads it from JPMorgan Access into `drop/`. The skill never signs in to the bank and never touches a bank file.
 - **The owner's own:** a stop the owner must clear, the manual apply for a gap over $50, approving Suggested matches from the command line, `validate_np.py --fix`, the dry run, keys and sign-ins, the schedule and the code. The skill does none of these, with or without a yes.
 - **Away from the home:** the user clicks Re-run Matching under the day's summary in the channel, or asks the person who starts runs. The skill never clicks it.

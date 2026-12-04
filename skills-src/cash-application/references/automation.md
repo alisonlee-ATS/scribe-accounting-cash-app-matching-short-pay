@@ -89,13 +89,14 @@ Slack shows the channel as `#cash_application`. `[CUSTOMER TO PROVIDE: the chann
 Source: `run_daily.sh`, `run_daily.py`, `slack_bot.py` and CLAUDE.md in the automation's repository, read Dec 3, 2026. No recording shows a run being started. The owner checks this section before the pilot.
 
 ### The home
-The automation runs in one place: its own folder on the owner's computer. The folder holds the code, the keys (`.env`), the database (`db/ar.sqlite`), the bank files (`drop/`) and the run logs (`logs/`). The database is the only record of which credits are already applied. It exists only at the home. A second copy of the code has no such record. A run from a copy would see every credit since the start date as new.
+The automation runs in one place: its own folder on the owner's computer. The owner's setup on that computer names the folder (`~/skill-memory/daily-run.md`; see `references/daily-run-setup.md`). The folder holds the code, the keys (`.env`), the database (`db/ar.sqlite`), the bank files (`drop/`) and the run logs (`logs/`). The database is the only record of which credits are already applied. It exists only at the home. A second copy of the code has no such record. A run from a copy would see every credit since the start date as new.
 
 ### Read-only commands (the only ones stage 0 uses to look)
-Run them from the automation's folder.
+Run them from the automation's folder. When your shell is open in another folder and the user has said you may look, run each one as `cd "<folder>" && <command>`.
 
 | Command | What it tells you |
 |---|---|
+| `cat ~/skill-memory/daily-run.md` | The owner's setup: the automation's folder, the scheduled time, whether the skill may start runs, and who may start one. "No such file" means no setup on this computer. It is the only file outside the automation's folder that stage 0 reads. |
 | `pwd`, `uname -s`, `date` | Where you are and what time it is at the home |
 | `ls -la` | Whether `run_daily.sh`, `run_daily.py`, `.env`, `db`, `drop` and `logs` are there. Look at the names only. |
 | `ls -la db` | Whether `ar.sqlite` is there |
@@ -107,10 +108,10 @@ Run them from the automation's folder.
 | `tail -n 60 logs/<log>`, `grep -n "<words>" logs/<log>` | What a run did |
 | `grep -l "<bank file name>" logs/*.log` | Which runs read a bank file |
 
-Nothing else. No command that opens `.env`, the database, a bank file or `lockbox_pii/`. No command that writes.
+Nothing else. No command that opens `.env`, the database, a bank file or `lockbox_pii/`. No command that writes. No command that searches the disk for the automation (`find`, `mdfind`, `locate`). The owner's setup saves one record outside the automation's folder; that is its own step, not a look (`references/daily-run-setup.md`).
 
 ### Starting a run
-One command: `./run_daily.sh`, from the automation's folder, with no arguments. It is the command the schedule runs. It keeps the computer awake, writes a new log in `logs/`, and ends a run that goes on for more than 2 hours. Start it in the background. Then follow the log to its end, with `tail` about once a minute or with the wait above. Nothing in it stops two runs from overlapping, so stage 0 checks first.
+One command: `./run_daily.sh`, from the automation's folder, with no arguments. From another folder: `cd "<folder>" && ./run_daily.sh`. It is the command the schedule runs. It keeps the computer awake, writes a new log in `logs/`, and ends a run that goes on for more than 2 hours. Start it in the background. Then follow the log to its end, with `tail` about once a minute or with the wait above. Nothing in it stops two runs from overlapping, so stage 0 checks first.
 
 ### What a run does, and what the log shows
 | Log line starts with | Plain words | Changes |

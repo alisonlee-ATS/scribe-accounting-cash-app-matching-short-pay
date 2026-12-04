@@ -57,7 +57,7 @@ Each skill covers one of your team's outcomes from start to finish, one stage at
 |---|---|---|
 | Cash application (`cash-application`) | Stage 0: the automation's daily run (did it run, what did it do; it starts one run on your yes, only at the automation's own computer and only where its owner allows it). Stage 1: match the deposit (including known fee gaps). Stage 2: tax short-pay. Stage 3: the #ar_cash_app review lane (unknown payers, suggested matches, lockbox checks). | "Did the run happen?", "run the cash app", "match this deposit", "this deposit is short by the tax", "help with this No Match tile" |
 
-Who uses which stage: the person who starts the daily run starts at stage 0. The person who works #ar_cash_app each morning starts at stage 3. The Accounting team in Rillet starts at stage 1. The Controller uses any stage for exceptions and month-end.
+Who uses which stage: the person who starts the daily run starts at stage 0. On the computer that runs the automation, the automation's owner says "set up the daily run" once: the skill asks where the automation's folder is and whether it may start runs, and saves a short note in the home folder (`~/skill-memory/daily-run.md`). The person who works #ar_cash_app each morning starts at stage 3. The Accounting team in Rillet starts at stage 1. The Controller uses any stage for exceptions and month-end.
 
 Explain: "You can start at any stage. Tell me where the deposit is at, or paste what you have, and I will pick the stage. When a stage is done, I offer the next one."
 

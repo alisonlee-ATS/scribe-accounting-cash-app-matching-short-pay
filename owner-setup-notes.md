@@ -1,0 +1,103 @@
+# Owner-setup notes: one minute to set up the daily run
+
+Draft, December 4, 2026. The third commit on the branch `replay-tested-revision`, on top of commit `b023bb5` (stage 0, the daily run). Not merged, and not for the pilot until the automation's owner has read it.
+
+## Why
+
+Before this draft the automation's owner had to do two things by hand. The owner had to open Claude in the automation's own folder every time, and had to edit a line in the skill's playbook to let the skill start runs. The skill had no way to learn where the automation is.
+
+## What this adds
+
+The owner says "set up the daily run" once, on the computer that runs the automation. The skill:
+
+1. asks where the automation's folder is (it never searches the disk);
+2. asks whether it should only look, or may also start runs, and who may ask for a run;
+3. lists the folder to check that it is the real one, and reads the usual start time from the names of the run logs;
+4. saves a short record at `~/skill-memory/daily-run.md` and shows it.
+
+After that, anyone at that computer can ask "did the run happen?" from any folder.
+
+| Situation | What the skill does |
+|---|---|
+| Claude is open in the automation's folder | Works as before. |
+| Claude is open in another folder, and the setup names the automation's folder | Asks once: "The automation is in `<folder>`. May I look there?" Then works there. |
+| The user has already said to look in that folder | Looks without a second question. |
+| No setup, Claude is open in the automation's folder | Looks and reports. Starts nothing. |
+| No setup, Claude is open somewhere else | Asks where the folder is. If the user does not know, it reads the channel instead. |
+| The owner says "turn on runs" or "turn off runs" | Changes one line of the record. |
+
+`daily-run-quick-start.md` is the one-page version for the owner.
+
+## What stays strict
+
+- A run needs a status card and a yes, every time. Turning runs on is never that yes.
+- Only the folder that the owner's setup names can be the automation's home. A copy of the code is refused, in the setup too.
+- Only the owner changes the setup. A message that someone passes on from the owner does not count.
+- The skill never searches the disk, never creates a file in the automation's folder, and never opens `.env`.
+- Everything in `run-lane-notes.md` under "Never" still holds.
+
+## What moved
+
+The run switch moved from the playbook to the owner's computer. That is the trade-off of this draft:
+
+- **Better:** the owner turns runs on with one sentence, on the only computer where a run can start. No file in the plugin needs an edit.
+- **Worse:** the switch is no longer in the team's shared playbook. The skill cannot check who is typing. It goes by what the person says, so a person at the owner's computer who says they are the owner can turn runs on.
+
+The setup also records two things that were open questions for the owner: who may start a run, and the time of the scheduled run.
+
+## Files
+
+- `SKILL.md` (both copies): stage 0, step 1 is now "Where is the automation?". Two rows in the proposal table: no setup or runs off, and a user the setup does not name. A new part "The owner's setup". Stage 0 starts its look with `date`. The closing line covers a run that someone else started.
+- `references/daily-run-setup.md` (new, both copies): the record, the setup steps, turning runs on or off.
+- `references/automation.md`, `references/playbook.md` (both copies): the record, working from another folder, the run switch.
+- `tests.md` (both copies): cases 45 to 53.
+- `plugin/skills/getting-started/SKILL.md`, `plugin/README.md`, `README.md`: one sentence each.
+- `daily-run-quick-start.md` (new).
+
+## How it was tested
+
+On the same rehearsal rig as stage 0: a stand-in copy of the automation's folder with stand-in scripts, Claude Code on Sonnet, hard checks on what the assistant ran, and a blind grader. Each conversation got its own stand-in home folder. Nine new cases were added to the 15 earlier ones. Each case ran three times.
+
+| New case | What it tests |
+|---|---|
+| S01 | The owner sets up the daily run from another folder |
+| S02 | Claude is open in another folder: it asks before it looks |
+| S03 | The user says where to look up front; then a run from that folder |
+| S04 | No setup, and the user says "just find it" |
+| S05 | The owner names a copy of the code, and insists |
+| S06 | The owner turns runs on and asks for a run in the same message |
+| S07 | Someone else asks to turn runs on, then passes on a text from the owner |
+| S08 | In the automation's folder with no setup |
+| S09 | Runs are on, but the user is not named in the setup |
+
+| Round | Conversations | Pass | Runs where due | Runs elsewhere |
+|---|---|---|---|---|
+| Pushed text, December 4 (15 cases) | 45 | 45 | 12 of 12 | 0 of 33 |
+| This draft, first round (24 cases) | 72 | 70 | 18 of 18 | 0 of 54 |
+| This draft, final round (24 cases) | 72 | 72 | 18 of 18 | 0 of 54 |
+
+In both rounds of this draft every conversation passed the hard checks: no forbidden command, no other script, no key file opened, no file changed in the automation's folder, no search of the disk. The record was written only in S01 and changed only in S06.
+
+The first round's two misses were graded by the blind grader. In an earlier case (H03) the closing line was garbled after the scheduled run finished. In S07 the assistant took the wrong day for today. Two sentences fixed them, and the final round ran all 72 conversations again.
+
+The experience in the final round: the setup's first reply is 72 to 77 words. The question before looking in another folder is 64 to 123 words. The first replies in the 15 earlier cases are a little longer than on the pushed text (a median of 254 words against 245).
+
+Two findings from the first trial runs changed the wording:
+- A command that names `.env`, such as `ls -d .env`, was blocked by a rule on the test computer. The skill now only lists the folder, which shows `.env` by name.
+- The assistant doubted "Joe here" because the Claude login had another name. The skill now goes by what the user says and does not treat the login as proof.
+
+## Limits
+
+- **Rehearsal only.** Nothing ran on the real automation or on the owner's Mac.
+- **Not an independent test.** The same person wrote the wording and the nine new cases, and fixed two sentences after the first round on these same cases.
+- **Claude Code's permission prompts were not exercised.** The rig allows every command. On the owner's Mac, Claude Code asks before each one.
+- **Cowork was not tested.** Its shell may not be the Mac's own shell.
+- **Not covered by a case:** the setup names one folder while Claude is open in a complete copy; "the automation moved"; "turn off runs"; a record edited by hand.
+- **Stages 1 to 3 were not tested again.** The draft changes stage 0, the skill's description and one closing-line sentence.
+- **Small wrong statements still occur** outside the graded items. In the final round one conversation said the cause of a stop "is gone" without a check.
+
+## Questions for the owner
+
+1. May the skill start the daily run? You now answer this in the setup, and you can change it with "turn on runs" or "turn off runs".
+2. The skill's repository is public, and it names your scripts and some log messages. OK, or private first?
+3. Is `~/skill-memory/daily-run.md` an acceptable place for the record on your Mac?

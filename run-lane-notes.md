@@ -2,6 +2,8 @@
 
 Draft, December 3 and 4, 2026. The second commit on the branch `replay-tested-revision`, on top of the replay-tested revision (commit `42f3563`). Not merged, and not for the pilot until the automation's owner has read it.
 
+**Update, December 4.** The third commit on this branch moves the run switch. It is no longer a line in the playbook: the automation's owner sets it in a one-time setup on the automation's own computer, in the line "Runs from the skill" (`owner-setup-notes.md`). The same setup tells the skill where the automation's folder is, so the skill can also look, and start a run, when Claude is open in another folder on that computer, after it asks. Where this note says the playbook's run switch, read that line. The rest of this note stands as written, and the tests it reports ran on the text of the second commit.
+
 ## What this adds
 
 The skill gets one new stage, **Stage 0: The daily run**. In it the skill can:
