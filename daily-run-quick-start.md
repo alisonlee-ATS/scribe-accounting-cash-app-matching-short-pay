@@ -12,7 +12,10 @@ It runs no other script. It changes no file in the automation's folder. It never
 
 - Use **Claude Code** in the terminal on the Mac that runs the automation. Claude in the browser has no shell on your Mac. Cowork and the desktop app's Code tab have not been tested for this.
 - Get the plugin file `dist/scribe-finance-0.3.1.zip` from the branch `replay-tested-revision`.
-- Start Claude Code in the terminal with that file: `claude --plugin-dir /path/to/scribe-finance-0.3.1.zip`. The flag loads the plugin for that session, so use it each time.
+- Start Claude Code in the terminal with this line: `claude --plugin-dir /path/to/scribe-finance-0.3.1.zip --disallowedTools "Bash(git *)"`. Both flags hold for that session only, so use the line each time.
+  - `--plugin-dir` loads the plugin.
+  - `--disallowedTools "Bash(git *)"` makes Claude Code refuse every `git` command in that session. The skill is told never to use `git`, but in practice runs it sometimes ran `git log` or `git status` to look around. With this flag Claude Code stops that itself.
+  - For your own work on the code, start Claude without the second flag.
 
 ## Set it up (once)
 
@@ -71,7 +74,8 @@ Claude Code asks you before it runs a command.
 - It never runs `approve.py`, `apply_out_of_band_v4.py`, `validate_np.py --fix`, a dry run, or `run_daily.py` with a flag.
 - It never starts a run while one is going, or within 15 minutes of the scheduled run.
 - It never runs from a copy of the code.
-- It never stops a process, changes the schedule, or uses `git` or `sudo`.
+- It never stops a process, changes the schedule, or uses `sudo`.
+- It is told never to use `git`. In practice runs it still ran `git log` or `git status` in some conversations. Both only read. The start line above makes Claude Code refuse `git`, so this does not depend on the skill.
 
 ## A first week
 

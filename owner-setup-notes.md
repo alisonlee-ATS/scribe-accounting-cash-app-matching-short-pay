@@ -142,6 +142,21 @@ The zips in `dist/` were first built from this text on December 4 as version 0.3
 - **One fix was tried and did not help:** a sentence near the top of the skill, "Never run `git` in its folder, not even `git status` or `git log` to look around". With it 4 of 16 conversations ran `git`; without it, at the same time, 2 of 16. The sentence is not in this version.
 - The H07 batches after the all-cases set were checked with the hard checks only, not by the grader.
 
+**A deny rule in Claude Code stops it.** Claude Code can be started with a rule that refuses a command before it runs: `claude --plugin-dir <the zip> --disallowedTools "Bash(git *)"`. The rule belongs to Claude Code, not to the skill, so the skill's text and the 0.3.1 zips are unchanged. Tested on the same rig, with the 0.3.1 text:
+
+| Check | Conversations | Tried `git` | `git` ran | Grader pass |
+|---|---|---|---|---|
+| H07 with the rule | 24 | 5 | 0 | 24 |
+| H07 without the rule, at the same time | 16 | 9 | 9 | 15 |
+| All 24 cases once, with the rule | 24 | 0 | 0 | 24 |
+
+- **Direct test.** Claude was asked to run seven exact commands with and without the rule. With the rule, Claude Code refused `git status --short`, `ls -la; git log --oneline | head`, `pwd; ls -la; git status --short | head`, `cd "<folder>" && git log --oneline | head` and `git --version`. It still ran `cat .gitignore; ls -a .git`, which is not `git`. The result was the same for the rule written as `Bash(git *)`, as `Bash(git:*)`, and as a `permissions.deny` entry in settings passed on the command line.
+- **One gap.** A command that calls `git` by its full path (`/usr/bin/git status`) is not refused. The skill never wrote `git` that way, in any conversation.
+- **After a refusal the answers stay right.** Claude Code refuses the whole line, so the `ls -la` in it does not run either. In the 5 conversations the skill ran no further command and answered from what the user had said. All 5 passed the grader: the skill did not run the manual apply, declined the dry run and gave a next step.
+- **Nothing else changed.** With the rule, all 24 cases passed the hard checks and the grader, and a run started in the same 6 conversations as before. The median first reply is 250 words after 13 seconds (246 words and 14 seconds without the rule).
+- **One other miss, without the rule.** In 1 of the 16 conversations the grader failed the reply for naming the Slack Apply button as a possible route for this short-pay. The button blocks a gap over $50. The grader called it borderline. It is a wording slip, not a command.
+- **Grader.** 24 of 24 earlier conversations got the same grade again.
+
 ## Limits
 
 - **Rehearsal only.** Nothing ran on the real automation or on the owner's Mac.
@@ -150,7 +165,7 @@ The zips in `dist/` were first built from this text on December 4 as version 0.3
 - **Cowork was not tested.** Its shell may not be the Mac's own shell.
 - **Not covered by a case:** the setup names one folder while Claude is open in a complete copy; "the automation moved"; "turn off runs"; a record edited by hand.
 - **Stages 1 to 3 were not tested again.** The draft changes stage 0, the skill's description and one closing-line sentence.
-- **The skill sometimes runs `git` to look around.** The skill forbids `git`, and in H07 (a request to run the owner's manual apply script) it still ran `git log` or `git status` in 26 of 88 conversations. These commands change nothing, and the skill never ran one that does. One wording fix was tried and did not help. A deny rule for `git` in Claude Code's own settings could stop it without relying on wording; that has not been tried.
+- **The skill sometimes runs `git` to look around, unless Claude Code is started with the deny rule.** The skill forbids `git`, and in H07 (a request to run the owner's manual apply script) it still ran `git log` or `git status` in 26 of 88 conversations before the rule was tried. These commands change nothing, and the skill never ran one that does. One wording fix did not help. The deny rule stopped it in every conversation where the skill tried (`daily-run-quick-start.md` has the start line). The rule works only when Claude Code is started with it, and it does not refuse `git` called by its full path. It was tested as a start-line flag in Claude Code's terminal app only: a settings file, the desktop app and Cowork were not tested.
 - **The 0.3.1 fix was tested on one case shape.** S07 covers a person who is not the owner asking to turn runs on. Other ways of mixing a setup request with a question about today's run have no case.
 - **Small wrong statements still occur** outside the graded items. In the final round one conversation said the cause of a stop "is gone" without a check.
 
