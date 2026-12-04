@@ -3,13 +3,23 @@
 Owner: `[CUSTOMER TO PROVIDE: skill owner]`. Only the owner changes this file. Sources: the Accounting team call (Nov 30, 2026) and Scribe Optimize recordings (Oct 20 to Nov 20, 2026). Also the automation's documentation (read Dec 2, 2026). Revised Dec 3, 2026 against the recordings to Dec 2 and the automation's code.
 
 ## The automation
-The cash application automation matches bank credits to Stripe invoices and pays the safe ones in Stripe. Its owner is Joe Sum, Controller. The skill reads its Sheet and its `#ar_cash_app` tiles (`references/automation.md`). The skill never runs it and never changes it.
+The cash application automation matches bank credits to Stripe invoices and pays the safe ones in Stripe. Its owner is Joe Sum, Controller. The skill reads its Sheet and its `#ar_cash_app` tiles (`references/automation.md`). The skill never changes it. The skill starts its daily run only under the rules in "Starting the daily run" below, and runs nothing else of it.
 
 ## Active plan
 Plan B is active. The skill reads the automation's `Reconciliation` row, then its `apply_results` row, to find the invoice. Change this to Plan A only when the automation also writes to Rillet (the owner's dual-ledger router) and the owner confirms it.
 
 ## When the automation runs
 The daily run starts at 9:00 AM on the owner's computer and reads the prior business day's bank file. A deposit reaches the Sheet only after the run that covers its bank date. `[CUSTOMER TO PROVIDE: whether to work a deposit before the run covers its bank date]`. Until Finance decides, the skill says the run has not happened yet and stops.
+
+## Starting the daily run (stage 0)
+- **Run switch:** `[CUSTOMER TO PROVIDE: yes or no. Has the automation's owner approved the skill to start the daily run?]` Until this line reads yes, the answer is no: the skill looks, reports, and tells the user how a run starts.
+- **Where:** only at the automation's home, which is its own folder on the owner's computer. Never from a copy of the code. `[CUSTOMER TO PROVIDE: the home, if the owner moves it]`
+- **What:** only the automation's own daily run, started with `./run_daily.sh`. It is the run the schedule starts at 9:00 AM. It pays Tier 1 matches only, with the automation's own $50 limit and identity check.
+- **When:** after a status card, and after the user says yes in the conversation. One yes, one run. Never while a run is going. Never within 15 minutes of the scheduled start.
+- **Who starts runs:** `[CUSTOMER TO PROVIDE: who may start a run]`. In the automation's documentation, the daily operator and the owner.
+- **The bank file:** a person downloads it from JPMorgan Access into `drop/`. The skill never signs in to the bank and never touches a bank file.
+- **The owner's own:** a stop the owner must clear, the manual apply for a gap over $50, approving Suggested matches from the command line, `validate_np.py --fix`, the dry run, keys and sign-ins, the schedule and the code. The skill does none of these, with or without a yes.
+- **Away from the home:** the user clicks Re-run Matching under the day's summary in the channel, or asks the person who starts runs. The skill never clicks it.
 
 ## Fee limits (confirmed Nov 30)
 - A wire fee up to $50, measured against the invoice's open balance. The usual range is $20 to $25. Recordings show $18 and $36.

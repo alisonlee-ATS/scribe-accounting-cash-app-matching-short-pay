@@ -1,6 +1,6 @@
 # Scribe Finance · Accounting AI skills
 
-Scribe built these skills from how your team works, using Scribe Optimize. Each skill covers one team outcome from start to finish, one stage at a time. Every stage **drafts**. You check the draft and do the action in your own systems. Claude never saves, submits, matches, applies or approves anything. It sends one internal Slack message only when you click Send.
+Scribe built these skills from how your team works, using Scribe Optimize. Each skill covers one team outcome from start to finish, one stage at a time. Every stage **drafts**. You check the draft and do the action in your own systems. Claude never saves, submits, matches, applies or approves anything. Two actions happen only on your yes, each time. It sends one internal Slack message when you click Send. It starts the cash application automation's daily run when you say yes, only at the automation's own computer and only where the automation's owner allows it.
 
 Every skill follows your **team playbook**. The playbook holds the checks and approved wording that everyone uses. Your skill owner owns it. Every skill also follows **your personal style**: tone, signature and format. You set it in the first-time setup and change it any time: `/me`.
 
@@ -13,9 +13,9 @@ Every skill follows your **team playbook**. The playbook holds the checks and ap
 `/start`. The agent walks you through setup, a check of your connectors, and a practice run with made-up data.
 
 ## Skills (one per outcome)
-- **Cash application:** clear each customer deposit, from the bank to the invoice in Rillet. Live now: match the deposit, tax short-pay, review lane (unknown payers, suggested matches, lockbox checks). Coming: overpayments.
+- **Cash application:** clear each customer deposit, from the bank to the invoice in Rillet. Live now: the daily run (did it run, what did it do, start one run on your yes), match the deposit, tax short-pay, review lane (unknown payers, suggested matches, lockbox checks). Coming: overpayments.
 
-The skill reads the cash application automation's Google Sheet and its #ar_cash_app tiles. It never runs the automation and never clicks its buttons. You click Map Payer, Apply and Skip yourself.
+The skill reads the cash application automation's Google Sheet and its #ar_cash_app tiles. It never clicks the automation's buttons. You click Map Payer, Apply, Skip and Re-run Matching yourself. It runs one thing of the automation: the daily run, under the rules in the team playbook ("Starting the daily run"). Until the automation's owner sets the run switch there to yes, it only looks and reports. It runs nothing else of the automation.
 
 ## How the skills improve
 After each draft you answer one question: did you change it? Claude can remember style edits for you right away. Changes to what the team requires go to your skill owner. Every 3 weeks, `/reflect`. It shows how often drafts needed edits and proposes improvements. Your skill owner approves them. Nothing changes without that approval. You can share the reflection summary with your Scribe contact. It contains no customer data. This keeps the skills current with your work.
