@@ -1,0 +1,21 @@
+daily-run-quick-start.md
+  s_694ba91895fb60::t_f63a40a27765e3 15-18,77-78
+owner-setup-notes.md
+  s_694ba91895fb60::t_46ef048b377ad3 145-159,168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fc38d7c453a2e09151924a8b8e115e26bc19acc1",
+  "prompts": {},
+  "sessions": {
+    "s_694ba91895fb60": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b1ce2cc6-2e16-46c4-8c0c-c22a1b4d8621",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "PhoenixMark0 <29845145+PhoenixMark0@users.noreply.github.com>"
+    }
+  }
+}
