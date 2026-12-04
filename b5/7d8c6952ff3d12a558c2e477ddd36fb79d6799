@@ -1,0 +1,54 @@
+plugin/README.md
+  s_694ba91895fb60::t_bf05ed5f67074b 18
+plugin/skills/getting-started/SKILL.md
+  s_694ba91895fb60::t_bf05ed5f67074b 60
+README.md
+  s_694ba91895fb60::t_bf05ed5f67074b 12,23
+  s_694ba91895fb60::t_62b5874da8da1e 5,22,26
+plugin/skills/cash-application/tests.md
+  s_694ba91895fb60::t_bf05ed5f67074b 163,226,228,234-268,270-280
+  s_694ba91895fb60::t_a42e81a247a5c7 269,281
+owner-setup-notes.md
+  s_694ba91895fb60::t_9334c41d9a2d69 1-2,4-6,8-103
+  s_694ba91895fb60::t_a42e81a247a5c7 7
+  s_694ba91895fb60::t_62b5874da8da1e 3
+run-lane-notes.md
+  s_694ba91895fb60::t_62b5874da8da1e 5-6
+daily-run-quick-start.md
+  s_694ba91895fb60::t_eb3991f77c5921 1-84
+skills-src/cash-application/tests.md
+  s_694ba91895fb60::t_a42e81a247a5c7 269,281
+  s_694ba91895fb60::t_bf05ed5f67074b 163,226,228,234-268,270-280
+plugin/skills/cash-application/SKILL.md
+  s_694ba91895fb60::t_9675da3faf15dd 3,10,29,38-39,41,44-54,80-81,83,92,111-117,120-121,127,257
+plugin/skills/cash-application/references/automation.md
+  s_694ba91895fb60::t_d2fed0c1ff513d 92,95,99,111,114
+plugin/skills/cash-application/references/daily-run-setup.md
+  s_694ba91895fb60::t_8ed4ea7bb02fb2 1-65
+plugin/skills/cash-application/references/playbook.md
+  s_694ba91895fb60::t_1063c2892764aa 15-18,20
+skills-src/cash-application/SKILL.md
+  s_694ba91895fb60::t_6e4d4b1067ea0e 3,10,31,40-41,43,46-56,82-83,85,94,113-119,122-123,129,259
+skills-src/cash-application/references/automation.md
+  s_694ba91895fb60::t_a5b6ae087dff99 92,95,99,111,114
+skills-src/cash-application/references/daily-run-setup.md
+  s_694ba91895fb60::t_bd52c0e0a76977 1-65
+skills-src/cash-application/references/playbook.md
+  s_694ba91895fb60::t_645439b953e95b 15-18,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b57d8c6952ff3d12a558c2e477ddd36fb79d6799",
+  "prompts": {},
+  "sessions": {
+    "s_694ba91895fb60": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b1ce2cc6-2e16-46c4-8c0c-c22a1b4d8621",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "PhoenixMark0 <29845145+PhoenixMark0@users.noreply.github.com>"
+    }
+  }
+}
