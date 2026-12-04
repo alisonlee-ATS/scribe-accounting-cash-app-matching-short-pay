@@ -14,6 +14,7 @@ The skill drafts only, with two marked exceptions. It sends an internal Slack me
 ## Layout
 - `plugin/`: the Claude plugin (Cowork) with the `cash-application`, `getting-started` and `reflect` skills.
 - `skills-src/cash-application/`: the neutral source of the skill: `SKILL.md`, `references/playbook.md`, `references/automation.md`, `references/practice.md`, `tests.md`.
+- `dist/`: the built zips. The plugin zip is `plugin/` without `tests.md`. Each skill zip is one folder of `plugin/skills/`.
 - `test-results.md`: dry-run results (synthetic data).
 - `handoff.md`: what changed in 0.2.0, open items, and the note to the automation's owner.
 - `design-notes.md`: what the 0.2.0 design assumes, and what still needs a check.
@@ -23,4 +24,4 @@ The skill drafts only, with two marked exceptions. It sends an internal Slack me
 - `daily-run-quick-start.md`: one page for the automation's owner: how to set up the daily run on the automation's computer.
 
 ## Status
-Version 0.2.0. The `replay-tested-revision` branch changes the skill's source; `dist/` still holds the 0.2.0 zips. A second commit on that branch adds stage 0, and a third adds the owner's one-time setup of the daily run. Stage 0 ships look-only: the automation's owner must read `run-lane-notes.md` and turn runs on in the daily-run setup on the automation's computer (`daily-run-quick-start.md`) before the skill starts a run. `handoff.md` and `design-notes.md` describe 0.2.0 and predate all three commits. The automation's owner and the sponsor must sign off on stage 3 before the pilot. Other open items: skill owner, a credit memo example from Finance, the review channel for the draft memo, Plan A or Plan B (Rillet added to the Stripe automation), and the Stripe to Rillet credit note sync rate.
+Version 0.3.0 on the `replay-tested-revision` branch: a draft build, not merged. `main` holds 0.2.0. The branch changes the skill's source, and `dist/` holds the 0.3.0 zips built from it: the plugin for Cowork and Claude Code, and one zip per skill for Claude in the browser. A second commit on that branch adds stage 0, and a third adds the owner's one-time setup of the daily run. Stage 0 ships look-only: the automation's owner must read `run-lane-notes.md` and turn runs on in the daily-run setup on the automation's computer (`daily-run-quick-start.md`) before the skill starts a run. `handoff.md` and `design-notes.md` describe 0.2.0 and predate all three commits. The automation's owner and the sponsor must sign off on stage 3 before the pilot. Other open items: skill owner, a credit memo example from Finance, the review channel for the draft memo, Plan A or Plan B (Rillet added to the Stripe automation), and the Stripe to Rillet credit note sync rate.

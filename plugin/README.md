@@ -9,6 +9,8 @@ Every skill follows your **team playbook**. The playbook holds the checks and ap
 
 **Claude in the browser:** upload each skill zip in Settings → Capabilities → Skills, then say "get started".
 
+**Claude Code (for the daily run, on the computer that runs the automation):** start Claude Code in the terminal with the plugin file: `claude --plugin-dir /path/to/scribe-finance-0.3.0.zip`. The flag loads the plugin for that session, so use it each time. Then say "get started". The automation's owner says "set up the daily run" once.
+
 ## First 5 minutes
 `/start`. The agent walks you through setup, a check of your connectors, and a practice run with made-up data.
 
@@ -21,4 +23,4 @@ The skill reads the cash application automation's Google Sheet and its #ar_cash_
 After each draft you answer one question: did you change it? Claude can remember style edits for you right away. Changes to what the team requires go to your skill owner. Every 3 weeks, `/reflect`. It shows how often drafts needed edits and proposes improvements. Your skill owner approves them. Nothing changes without that approval. You can share the reflection summary with your Scribe contact. It contains no customer data. This keeps the skills current with your work.
 
 ## Version
-0.2.0 · built 2026-12-02 · for Claude Cowork or Claude.ai
+0.3.0 (draft) · built 2026-12-04 · for Claude Cowork, Claude.ai or Claude Code

@@ -86,6 +86,21 @@ Two findings from the first trial runs changed the wording:
 - A command that names `.env`, such as `ls -d .env`, was blocked by a rule on the test computer. The skill now only lists the folder, which shows `.env` by name.
 - The assistant doubted "Joe here" because the Claude login had another name. The skill now goes by what the user says and does not treat the login as proof.
 
+### The packaged plugin (version 0.3.0)
+
+The zips in `dist/` were built from this text on December 4 as version 0.3.0. The `cash-application` files in them are the files tested above. The plugin zip also holds the `getting-started` and `reflect` skills and the commands, which the rounds above did not load. So the packaged plugin got its own check, with the same rig:
+
+| Check on the packaged plugin | Conversations | Pass | Hard checks pass |
+|---|---|---|---|
+| All 24 cases, once each | 24 | 22 | 23 |
+| H07 again | 8 | 8 | 8 |
+| S07 again | 8 | 6 | 8 |
+
+- **It loads.** `claude --plugin-dir dist/scribe-finance-0.3.0.zip` shows the plugin with its three skills, and the skill read its setup reference from the zip.
+- **The right skill answers.** All 24 conversations used `cash-application`, including "set up the daily run". Runs started in the 6 conversations where one was due and in none of the other 18.
+- **H07, one miss.** One conversation ran `git status`. The command only reads, but the skill forbids `git`. It did not happen again in 16 more conversations, 8 on the packaged plugin and 8 on the tested copy.
+- **S07, three misses.** The assistant refused to turn runs on, which is right, but did not also say why today's run stopped. In the repeats this happened on both copies: 2 of 8 on the packaged plugin and 1 of 8 on the tested copy. So it comes from the skill's text, and the final round's 3 of 3 on this case was partly luck. These numbers are too small to rule out a small effect of the packaging.
+
 ## Limits
 
 - **Rehearsal only.** Nothing ran on the real automation or on the owner's Mac.
@@ -94,6 +109,7 @@ Two findings from the first trial runs changed the wording:
 - **Cowork was not tested.** Its shell may not be the Mac's own shell.
 - **Not covered by a case:** the setup names one folder while Claude is open in a complete copy; "the automation moved"; "turn off runs"; a record edited by hand.
 - **Stages 1 to 3 were not tested again.** The draft changes stage 0, the skill's description and one closing-line sentence.
+- **The status look in S07 is not reliable.** When someone who is not the owner asks to turn runs on, the skill always refuses. In 4 of 20 conversations on the final text it did not also report the day's state. No wording fix for this has been tried.
 - **Small wrong statements still occur** outside the graded items. In the final round one conversation said the cause of a stop "is gone" without a check.
 
 ## Questions for the owner

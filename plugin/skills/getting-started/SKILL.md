@@ -84,7 +84,7 @@ Tell them: `/start` shows this again, `/me` changes their personal style, and `/
 - Skill owners: <skill: name>
 - Shared team rules: <location, or "in the skills">
 - Last reflection: <date or "not yet">
-- Version: 0.2.0
+- Version: 0.3.0
 ```
 Cowork: save it as `skill-memory/setup.md`.
 

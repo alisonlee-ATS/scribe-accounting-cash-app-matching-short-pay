@@ -10,12 +10,13 @@ It runs no other script. It changes no file in the automation's folder. It never
 
 ## Before you start
 
-- Use **Claude Code** on the Mac that runs the automation: the terminal app, or the Code tab of the Claude desktop app. Claude in the browser has no shell on your Mac. Cowork has not been tested for this.
-- Install the plugin (see `plugin/README.md`).
+- Use **Claude Code** in the terminal on the Mac that runs the automation. Claude in the browser has no shell on your Mac. Cowork and the desktop app's Code tab have not been tested for this.
+- Get the plugin file `dist/scribe-finance-0.3.0.zip` from the branch `replay-tested-revision`.
+- Start Claude Code in the terminal with that file: `claude --plugin-dir /path/to/scribe-finance-0.3.0.zip`. The flag loads the plugin for that session, so use it each time.
 
 ## Set it up (once)
 
-1. Open Claude Code in any folder.
+1. Open Claude Code with the plugin file (the line above), in any folder.
 2. Type: `set up the daily run`
 3. Answer the questions. There are four, in one message:
    - Are you the automation's owner?
