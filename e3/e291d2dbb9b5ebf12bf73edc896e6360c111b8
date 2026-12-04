@@ -1,0 +1,33 @@
+daily-run-quick-start.md
+  s_694ba91895fb60::t_1435015e3acf2d 13,15
+  s_694ba91895fb60::t_bc41a430149766 14,19
+owner-setup-notes.md
+  s_694ba91895fb60::t_74683f4fb3876d 89-103,112
+plugin/skills/getting-started/SKILL.md
+  s_694ba91895fb60::t_bc41a430149766 87
+plugin/.claude-plugin/plugin.json
+  s_694ba91895fb60::t_bc41a430149766 3
+plugin/README.md
+  s_694ba91895fb60::t_bc41a430149766 12-13,26
+README.md
+  s_694ba91895fb60::t_1435015e3acf2d 17
+  s_694ba91895fb60::t_bc41a430149766 27
+revision-notes.md
+  s_694ba91895fb60::t_bc41a430149766 83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e3e291d2dbb9b5ebf12bf73edc896e6360c111b8",
+  "prompts": {},
+  "sessions": {
+    "s_694ba91895fb60": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b1ce2cc6-2e16-46c4-8c0c-c22a1b4d8621",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "PhoenixMark0 <29845145+PhoenixMark0@users.noreply.github.com>"
+    }
+  }
+}
