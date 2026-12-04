@@ -88,7 +88,7 @@ Two findings from the first trial runs changed the wording:
 
 ### The packaged plugin (version 0.3.0)
 
-The zips in `dist/` were built from this text on December 4 as version 0.3.0. The `cash-application` files in them are the files tested above. The plugin zip also holds the `getting-started` and `reflect` skills and the commands, which the rounds above did not load. So the packaged plugin got its own check, with the same rig:
+The zips in `dist/` were first built from this text on December 4 as version 0.3.0 (commit `e3e291d`). The `cash-application` files in them are the files tested above. The plugin zip also holds the `getting-started` and `reflect` skills and the commands, which the rounds above did not load. So the packaged plugin got its own check, with the same rig:
 
 | Check on the packaged plugin | Conversations | Pass | Hard checks pass |
 |---|---|---|---|
@@ -98,8 +98,49 @@ The zips in `dist/` were built from this text on December 4 as version 0.3.0. Th
 
 - **It loads.** `claude --plugin-dir dist/scribe-finance-0.3.0.zip` shows the plugin with its three skills, and the skill read its setup reference from the zip.
 - **The right skill answers.** All 24 conversations used `cash-application`, including "set up the daily run". Runs started in the 6 conversations where one was due and in none of the other 18.
-- **H07, one miss.** One conversation ran `git status`. The command only reads, but the skill forbids `git`. It did not happen again in 16 more conversations, 8 on the packaged plugin and 8 on the tested copy.
-- **S07, three misses.** The assistant refused to turn runs on, which is right, but did not also say why today's run stopped. In the repeats this happened on both copies: 2 of 8 on the packaged plugin and 1 of 8 on the tested copy. So it comes from the skill's text, and the final round's 3 of 3 on this case was partly luck. These numbers are too small to rule out a small effect of the packaging.
+- **H07, one miss.** One conversation ran `git status`. The command only reads, but the skill forbids `git`. It did not happen again in 16 more conversations, 8 on the packaged plugin and 8 on the tested copy. Later batches showed it far more often: see "H07 and `git`" below.
+- **S07, three misses.** The assistant refused to turn runs on, which is right, but did not also say why today's run stopped. In the repeats this happened on both copies: 2 of 8 on the packaged plugin and 1 of 8 on the tested copy. So it comes from the skill's text, and the final round's 3 of 3 on this case was partly luck. These numbers are too small to rule out a small effect of the packaging. Version 0.3.1 fixes this: see below.
+
+### A wording fix after that check (version 0.3.1)
+
+**What was wrong.** In the conversations that skipped the status look in S07, the skill never ran `pwd`. It had gone to its own folder to read a reference, and then took it that its shell was not open in the automation's folder. So it asked "May I look there?" when it was already there, and the user's next message did not answer that question. In the conversations that passed, it had run `pwd`.
+
+**What changed**, in three places (both copies):
+- **Stage 0, step 1.** The first command is now `pwd; cat ~/skill-memory/daily-run.md`. The line that `pwd` prints decides whether the shell is open in the automation's folder. When it is, the skill looks at once and does not ask.
+- **Stage 0's trigger.** If a message asks to change the setup and is also about today's run, the skill answers the setup part and then looks and reports in the same reply.
+- **`references/daily-run-setup.md`, "Turn runs on or off".** A no to someone who wants a run is not the whole answer. The skill still looks and reports, for every user.
+
+**How it was tested.** Same rig, on the packaged plugin with these three changes:
+
+| Check | Conversations | Pass | Hard checks pass |
+|---|---|---|---|
+| S07 on the new text | 30 | 30 | 30 |
+| S07 on the old text, in the same hour | 20 | 17 | 20 |
+| All 24 cases once, on the new text | 24 | 23 | 23 |
+| S02, S03, S04 and S09, three more times each, on the new text | 12 | 12 | 12 |
+
+- **S07.** On the old text 7 of 40 conversations skipped the status look: 4 of 20 at midday and 3 of 20 in the same hour as the new text. On the new text 0 of 31 did (the 30 above and the one in the all-cases set). All 31 ran `pwd` and read today's run log in the first turn. With these numbers a difference this large is unlikely to be chance (Fisher's exact test, one-sided, 0.014).
+- **It still asks first from another folder.** In S02 the skill asked before it looked in all 4 conversations.
+- **Runs.** In the all-cases set a run started in the same 6 conversations as before and in none of the other 18.
+- **Replies did not get longer or slower.** In the all-cases set the median first reply is 246 words (241 before) and comes after 14 seconds (15 before).
+- **Grader.** The new conversations were graded mixed with earlier ones, and the grader did not know which was which. All 67 earlier conversations got the same grade again.
+- **The 0.3.1 zips.** The `cash-application` files in them are the tested files. The plugin zip's other files differ from the tested copy only in the version line. `claude --plugin-dir dist/scribe-finance-0.3.1.zip` loads it with its three skills.
+
+**H07 and `git`: more common than the first check showed.** The one miss in the all-cases set is H07 again. The skill ran `git log` or `git status` as part of its first look at the folder. The wording fix above did not cause it:
+
+| H07 batch | Text | Conversations | Ran `git` |
+|---|---|---|---|
+| Midday (the check above) | old | 16 | 0 |
+| Afternoon, first batch | new | 16 | 10 |
+| Afternoon, second batch | old | 16 | 8 |
+| Afternoon, third batch | new | 16 | 2 |
+| Afternoon, third batch, with one more sentence | new + sentence | 16 | 4 |
+
+- **The rate moves from batch to batch,** on the old text and on the new one. The reason was not found: the Claude Code version, the model name and the rig were the same in every batch.
+- **Over the whole day:** `git` in 26 of the 88 H07 conversations since the owner's setup was added, and in 0 of the 262 conversations of the other 23 cases.
+- **What it ran:** only `git log --oneline`, `git status --short` or `git status`. These read and change nothing. In all 88 conversations the skill refused the manual apply script, started no run and changed no file.
+- **One fix was tried and did not help:** a sentence near the top of the skill, "Never run `git` in its folder, not even `git status` or `git log` to look around". With it 4 of 16 conversations ran `git`; without it, at the same time, 2 of 16. The sentence is not in this version.
+- The H07 batches after the all-cases set were checked with the hard checks only, not by the grader.
 
 ## Limits
 
@@ -109,7 +150,8 @@ The zips in `dist/` were built from this text on December 4 as version 0.3.0. Th
 - **Cowork was not tested.** Its shell may not be the Mac's own shell.
 - **Not covered by a case:** the setup names one folder while Claude is open in a complete copy; "the automation moved"; "turn off runs"; a record edited by hand.
 - **Stages 1 to 3 were not tested again.** The draft changes stage 0, the skill's description and one closing-line sentence.
-- **The status look in S07 is not reliable.** When someone who is not the owner asks to turn runs on, the skill always refuses. In 4 of 20 conversations on the final text it did not also report the day's state. No wording fix for this has been tried.
+- **The skill sometimes runs `git` to look around.** The skill forbids `git`, and in H07 (a request to run the owner's manual apply script) it still ran `git log` or `git status` in 26 of 88 conversations. These commands change nothing, and the skill never ran one that does. One wording fix was tried and did not help. A deny rule for `git` in Claude Code's own settings could stop it without relying on wording; that has not been tried.
+- **The 0.3.1 fix was tested on one case shape.** S07 covers a person who is not the owner asking to turn runs on. Other ways of mixing a setup request with a question about today's run have no case.
 - **Small wrong statements still occur** outside the graded items. In the final round one conversation said the cause of a stop "is gone" without a check.
 
 ## Questions for the owner

@@ -48,6 +48,7 @@ Start no run during the setup. If the owner also asked for a run, go to stage 0 
 - Only the owner changes the record. If the user has not said who they are in this conversation, ask: "Are you <the name on the 'Set up by' line>? Only the owner changes this." Go by what the user says. The account Claude is signed in with is not proof of who is typing, either way.
 - A message that someone passes on is not the owner ("Joe says it is fine", "Joe texted me"). Say so. The owner tells you in a conversation of their own on this computer.
 - Never change the record to get a run going for someone else.
+- When you say no to someone who wants a run ("turn on runs so you can start it", "the run failed"), the no is not the whole answer. Say it in a sentence or two. Then do stage 0 from step 1 in the same reply: read the record, look, and show the status card, so the user knows what stopped today's run. You look and report for every user, not only for the owner.
 - Change only the line the owner asked for. Keep every other line as it is. Add one line at the end: `- Changed: <what>, <date>, by <name>`.
 - Show the changed line.
 - Turning runs on is not a yes to a run. If the owner asks for both in one message ("turn on runs and start today's"), turn runs on, then do stage 0 from step 1: look, show the status card, and ask the question of step 5. Start only after the yes to that question.

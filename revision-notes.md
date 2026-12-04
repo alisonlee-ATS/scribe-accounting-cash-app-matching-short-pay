@@ -80,5 +80,5 @@ The revised skill marks these and stops until they are made:
 
 ## Not in this branch
 
-- **The release files.** `dist/` still holds the 0.2.0 zips and `plugin.json` still says 0.2.0. Rebuild the zips and set the version when the changes are accepted. (Update, December 4: `dist/` now holds 0.3.0 zips and `plugin.json` says 0.3.0. They are a draft build of this branch, so that the automation's owner can install the daily-run setup. The changes are still not accepted or merged.)
+- **The release files.** `dist/` still holds the 0.2.0 zips and `plugin.json` still says 0.2.0. Rebuild the zips and set the version when the changes are accepted. (Update, December 4: `dist/` now holds 0.3.1 zips and `plugin.json` says 0.3.1. Version 0.3.0 was built earlier the same day; 0.3.1 adds one wording fix (`owner-setup-notes.md`). They are a draft build of this branch, so that the automation's owner can install the daily-run setup. The changes are still not accepted or merged.)
 - **The replay test package.** The cases, the trace ids behind them, the raw replies and the grades name real customers and payments. This repository is public, so the package is kept inside Scribe and not committed here.
