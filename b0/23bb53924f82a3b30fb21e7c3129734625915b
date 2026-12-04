@@ -1,0 +1,49 @@
+run-lane-notes.md
+  s_694ba91895fb60::t_b53b5d92a5ebb7 3
+  s_694ba91895fb60::t_37f6c527a06848 1-2,4-217
+skills-src/cash-application/SKILL.md
+  s_694ba91895fb60::t_7dc42bc98a3378 56,82-85
+  s_694ba91895fb60::t_ed17df22b178c5 3,10,14,29,31,39-55,57-81,86-118,134,246,250
+skills-src/cash-application/tests.md
+  s_694ba91895fb60::t_22c35be1befb28 161-177,179-233
+  s_694ba91895fb60::t_2428ee13377a47 178
+plugin/skills/cash-application/SKILL.md
+  s_694ba91895fb60::t_7dc42bc98a3378 54,80-83
+  s_694ba91895fb60::t_91d769153c0a6f 3,10,14,27,29,37-53,55-79,84-116,132,244,248
+plugin/skills/cash-application/references/automation.md
+  s_694ba91895fb60::t_7dc42bc98a3378 108-136
+  s_694ba91895fb60::t_4efec285f7f42c 3,16,87-107,137-166
+plugin/skills/getting-started/SKILL.md
+  s_694ba91895fb60::t_22c35be1befb28 11,58,60
+README.md
+  s_694ba91895fb60::t_22c35be1befb28 3,12
+  s_694ba91895fb60::t_b53b5d92a5ebb7 5,21,24
+plugin/README.md
+  s_694ba91895fb60::t_22c35be1befb28 3,16,18
+skills-src/cash-application/references/automation.md
+  s_694ba91895fb60::t_7dc42bc98a3378 108-136
+  s_694ba91895fb60::t_a6c83badc75c74 3,16,87-107,137-166
+plugin/skills/cash-application/tests.md
+  s_694ba91895fb60::t_22c35be1befb28 161-177,179-233
+  s_694ba91895fb60::t_2cfaf8435a1ac1 178
+plugin/skills/cash-application/references/playbook.md
+  s_694ba91895fb60::t_8fcdc52fcc1b34 6,14-23
+skills-src/cash-application/references/playbook.md
+  s_694ba91895fb60::t_f19d39598e3e82 6,14-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b023bb53924f82a3b30fb21e7c3129734625915b",
+  "prompts": {},
+  "sessions": {
+    "s_694ba91895fb60": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b1ce2cc6-2e16-46c4-8c0c-c22a1b4d8621",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "PhoenixMark0 <29845145+PhoenixMark0@users.noreply.github.com>"
+    }
+  }
+}
