@@ -1,0 +1,40 @@
+daily-run-quick-start.md
+  s_694ba91895fb60::t_89cfdd3d03e02b 14-15
+skills-src/cash-application/references/daily-run-setup.md
+  s_694ba91895fb60::t_abcdb1543f7675 51
+plugin/skills/cash-application/references/daily-run-setup.md
+  s_694ba91895fb60::t_abcdb1543f7675 51
+plugin/skills/getting-started/SKILL.md
+  s_694ba91895fb60::t_89cfdd3d03e02b 87
+revision-notes.md
+  s_694ba91895fb60::t_89cfdd3d03e02b 83
+plugin/.claude-plugin/plugin.json
+  s_694ba91895fb60::t_89cfdd3d03e02b 3
+README.md
+  s_694ba91895fb60::t_89cfdd3d03e02b 27
+skills-src/cash-application/SKILL.md
+  s_694ba91895fb60::t_abcdb1543f7675 40,47-49
+owner-setup-notes.md
+  s_694ba91895fb60::t_c7cd78f54941de 125,153
+  s_694ba91895fb60::t_89cfdd3d03e02b 91,101-124,126-143,154
+plugin/README.md
+  s_694ba91895fb60::t_89cfdd3d03e02b 12,26
+plugin/skills/cash-application/SKILL.md
+  s_694ba91895fb60::t_abcdb1543f7675 38,45-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9b1cf404f34edeaa89ed66520272ce22bcb29767",
+  "prompts": {},
+  "sessions": {
+    "s_694ba91895fb60": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b1ce2cc6-2e16-46c4-8c0c-c22a1b4d8621",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "PhoenixMark0 <29845145+PhoenixMark0@users.noreply.github.com>"
+    }
+  }
+}
